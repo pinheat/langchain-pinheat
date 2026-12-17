@@ -22,7 +22,7 @@ enough for four 5×5 scans.
 from langchain_pinheat import PinHeatRankScan
 
 tool = PinHeatRankScan(grid=5, spacing_km=1)
-print(tool.invoke({"business": "Joe's Pizza New York", "keyword": "pizza", "country": "US"}))
+print(tool.invoke({"business": "Joe's Pizza 7 Carmine St New York", "keyword": "pizza", "country": "US"}))
 ```
 
 The answer is JSON: the rank at every grid point (north to south, west to east), the share of points in the top 3, the
@@ -30,7 +30,7 @@ competitors that hold the top 3 most often, and a link to the report.
 
 - **Cost:** one point per grid point, so 5×5 costs 25. You set `grid` when you create the tool; the model can't change it.
   Searches that fail are refunded.
-- **Several matches:** if the name fits more than one business, nothing is spent. The tool returns the matches, and the
+- **Several matches:** a chain needs its street in `business`. If the text still fits more than one business, nothing is spent. The tool returns the matches, and the
   agent calls again with the `cid` of the right one.
 - **Time:** a scan takes 1 to 5 minutes. The tool waits up to `max_wait` seconds (300 by default), then returns what it has
   with the scan id.
@@ -52,7 +52,7 @@ from langchain.agents import create_agent
 from langchain_pinheat import PinHeatGetScan, PinHeatRankScan
 
 agent = create_agent("anthropic:claude-sonnet-5-5", tools=[PinHeatRankScan(grid=5), PinHeatGetScan()])
-agent.invoke({"messages": [{"role": "user", "content": "Where does Joe's Pizza in New York rank for 'pizza', and who beats it?"}]})
+agent.invoke({"messages": [{"role": "user", "content": "Where does Joe's Pizza on Carmine St in New York rank for 'pizza', and who beats it?"}]})
 ```
 
 | Option | Default | Values |

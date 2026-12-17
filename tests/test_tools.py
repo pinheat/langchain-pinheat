@@ -99,7 +99,7 @@ def test_get_scan_needs_no_key(wire):
 class TestRankScanStandard(ToolsUnitTests):
     tool_constructor = PinHeatRankScan
     tool_constructor_params = {"api_key": "ph_live_test"}
-    tool_invoke_params_example = {"business": "Joe's Pizza New York", "keyword": "pizza", "country": "US"}
+    tool_invoke_params_example = {"business": "Joe's Pizza 7 Carmine St New York", "keyword": "pizza", "country": "US"}
 
 
 class TestGetScanStandard(ToolsUnitTests):

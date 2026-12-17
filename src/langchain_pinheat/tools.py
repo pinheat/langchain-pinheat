@@ -16,7 +16,7 @@ from langchain_pinheat._api import PinHeatError, request, resolve_key, summary
 
 class PinHeatRankScanInput(BaseModel):
     business: str = Field(
-        min_length=3, max_length=120, description="Business name and city, for example 'Joe's Pizza New York'."
+        min_length=3, max_length=120, description="Business name and city, plus the street if it has several locations."
     )
     keyword: str = Field(
         min_length=2, max_length=80, description="The search a customer types, for example 'pizza' or 'emergency plumber'."
@@ -55,7 +55,7 @@ class PinHeatRankScan(BaseTool):
     Invoke:
         .. code-block:: python
 
-            tool.invoke({"business": "Joe's Pizza New York", "keyword": "pizza", "country": "US"})
+            tool.invoke({"business": "Joe's Pizza 7 Carmine St New York", "keyword": "pizza", "country": "US"})
     """
 
     name: str = "pinheat_rank_scan"
