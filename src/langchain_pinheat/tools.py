@@ -43,7 +43,7 @@ class PinHeatRankScan(BaseTool):
     The grid size is set here, not by the model, so an agent can't raise the price of a call.
 
     Setup:
-        ``pip install langchain-pinheat`` and set ``PINHEAT_API_KEY`` (https://pinheat.com/dashboard/api).
+        ``pip install langchain-pinheat`` and set ``PINHEAT_API_KEY``; get a key at https://pinheat.com/dashboard/api
 
     Instantiate:
         .. code-block:: python
