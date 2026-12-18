@@ -1,0 +1,13 @@
+site_name: langchain-pinheat
+site_description: LangChain tools that check where a business ranks on Google Maps, from a grid of points around it.
+site_author: PinHeat
+repo_url: https://github.com/pinheat/langchain-pinheat
+theme:
+  name: readthedocs
+exclude_docs: requirements.txt
+nav:
+  - Quickstart: index.md
+  - Run a scan: run-a-scan.md
+  - Read the result: result.md
+  - Use it in an agent: agents.md
+  - Errors: errors.md
