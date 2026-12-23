@@ -1,6 +1,6 @@
 [project]
 name = "langchain-pinheat"
-version = "0.1.1"
+version = "0.1.2"
 description = "LangChain tools that check where a business ranks on Google Maps from a grid of points around it, with PinHeat."
 readme = "README.md"
 license = "MIT"
